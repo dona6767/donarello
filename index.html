@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donatello Pecoriello – Fotoshooting anmelden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="card">
+    <h1 class="title">
+      <span>Donatello</span>
+      <span>Pecoriello</span>
+    </h1>
+
+    <div class="layout">
+
+      <!-- Linke Spalte: Infos -->
+      <aside class="info">
+        <p class="info-block">
+          Fotoshooting anmelden
+        </p>
+        <p class="info-block">
+          Schick mir deine Anfrage.<br>
+          Ich melde mich bei dir, um den Termin zu bestätigen.
+        </p>
+      </aside>
+
+      <!-- Rechte Spalte: Formular -->
+      <section class="form-wrap">
+        <form id="shootingForm" novalidate>
+
+          <p class="group-title">Name (erforderlich)</p>
+
+          <div class="row">
+            <div class="field">
+              <label for="vorname">Vorname</label>
+              <input type="text" id="vorname" name="vorname" autocomplete="given-name" required>
+              <span class="error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="nachname">Nachname</label>
+              <input type="text" id="nachname" name="nachname" autocomplete="family-name" required>
+              <span class="error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="typ">Art des Shootings</label>
+            <select id="typ" name="typ" required>
+              <option value="" selected disabled></option>
+              <option>Portrait</option>
+              <option>Business / Bewerbung</option>
+              <option>Produkt</option>
+              <option>Event</option>
+              <option>Sport</option>
+              <option>Paar / Familie</option>
+              <option>Sonstiges</option>
+            </select>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="telefon">Telefonnummer (erforderlich)</label>
+            <input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" required>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">E-Mail (erforderlich)</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="datum">Wunschdatum</label>
+            <input type="date" id="datum" name="datum" required>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="submit">Anfrage senden</button>
+        </form>
+
+        <div class="success" id="success" hidden tabindex="-1">
+          <p class="group-title">Danke, deine Anfrage ist angekommen.</p>
+          <p>Ich melde mich so bald wie möglich bei dir, um den Termin zu bestätigen.</p>
+          <button type="button" class="submit" id="neueAnfrage">Neue Anfrage</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
