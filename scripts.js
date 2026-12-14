@@ -2,6 +2,7 @@ const form = document.getElementById("shootingForm");
 const success = document.getElementById("success");
 const neueAnfrage = document.getElementById("neueAnfrage");
 const datum = document.getElementById("datum");
+const sendeButton = form.querySelector(".submit");
 
 // Frühestes wählbares Datum = heute
 const heute = new Date();
@@ -43,6 +44,19 @@ function pruefeFeld(input) {
   return !meldung;
 }
 
+// Allgemeine Fehlermeldung (z. B. wenn der Server nicht antwortet)
+let formFehler = null;
+function zeigeFormFehler(text) {
+  if (!text && !formFehler) return;
+  if (!formFehler) {
+    formFehler = document.createElement("p");
+    formFehler.className = "error form-error";
+    formFehler.setAttribute("role", "alert");
+    sendeButton.before(formFehler);
+  }
+  formFehler.textContent = text;
+}
+
 // Live-Prüfung, sobald ein Feld verlassen oder korrigiert wird
 form.querySelectorAll("input, select").forEach((el) => {
   el.addEventListener("blur", () => pruefeFeld(el));
@@ -51,8 +65,9 @@ form.querySelectorAll("input, select").forEach((el) => {
   });
 });
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  zeigeFormFehler("");
 
   const felder = [...form.querySelectorAll("input, select")];
   const ergebnisse = felder.map(pruefeFeld);
@@ -64,22 +79,40 @@ form.addEventListener("submit", (e) => {
   }
 
   const daten = Object.fromEntries(new FormData(form));
-  console.log("Neue Anfrage:", daten);
 
-  // HIER kannst du die Daten an ein Backend schicken, z. B.:
-  // fetch("https://dein-server.ch/anfrage", {
-  //   method: "POST",
-  //   headers: { "Content-Type": "application/json" },
-  //   body: JSON.stringify(daten),
-  // });
+  // Button sperren, damit nicht doppelt gesendet wird
+  sendeButton.disabled = true;
+  sendeButton.textContent = "Wird gesendet …";
 
-  form.hidden = true;
-  success.hidden = false;
-  success.focus();
+  try {
+    const res = await fetch("anfragen.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(daten),
+    });
+    const ergebnis = await res.json();
+
+    if (!res.ok || !ergebnis.ok) {
+      zeigeFormFehler(ergebnis.meldung || "Bitte prüfe deine Eingaben.");
+      return;
+    }
+
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+  } catch (err) {
+    zeigeFormFehler(
+      "Die Anfrage konnte nicht gesendet werden. Bitte versuche es später erneut."
+    );
+  } finally {
+    sendeButton.disabled = false;
+    sendeButton.textContent = "Anfrage senden";
+  }
 });
 
 neueAnfrage.addEventListener("click", () => {
   form.reset();
+  zeigeFormFehler("");
   form.querySelectorAll(".field").forEach((f) => {
     f.classList.remove("invalid");
     f.querySelector(".error").textContent = "";
